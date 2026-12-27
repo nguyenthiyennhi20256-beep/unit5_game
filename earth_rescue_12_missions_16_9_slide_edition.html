@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Earth Rescue: 12 Missions — Unit 5: Global Warming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #dff6ff;
+      --bg-2: #fff7eb;
+      --bg-3: #dbf8ed;
+      --card: rgba(255, 253, 250, 0.94);
+  <title>Earth Rescue: 12 Missions (16:9 Slide Edition) — Unit 5: Global Warming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #dff6ff;
+      --bg-2: #fff7eb;
+      --bg-3: #dbf8ed;
+      --card: rgba(255, 253, 250, 0.95);
+      --ink: #2c3556;
+      --ink-soft: #637096;
+      --mint: #26a69a;
+      --sky: #3fa2d1;
+      --lavender: #ebe4ff;
+      --shadow: 0 14px 32px rgba(44, 53, 86, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 15%, #e8f8ff 0%, #f4f7ff 55%, #e3f8f1 100%);
+      overflow: hidden;
+    }
+
+    .font-cute { font-family: 'Fredoka', 'Quicksand', sans-serif; }
+
+    .slide-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 1.6vw, 20px);
+    }
+
+    .slide-stage {
+      width: min(100%, calc((100vh - clamp(16px, 3.2vw, 40px)) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: clamp(6px, 1vw, 12px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 3px solid #fff;
+      border-radius: 22px;
+      box-shadow: var(--shadow), inset 0 -3px 0 rgba(74, 144, 217, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* HUD */
+    .hud {
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, #c9f2e3, #cfefff);
+      border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .brand-title { font-family: 'Fredoka', sans-serif; font-size: clamp(0.88rem, 1.35vw, 1.08rem); font-weight: 700; white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--mint); white-space: nowrap; }
+
+    .stats { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; flex-wrap: nowrap; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
+      border: 2px solid #fff; white-space: nowrap;
+    }
+    .pill-mission { background: #e3f5ff; color: #196b96; }
+    .pill-combo { background: #fff3d6; color: #b4690e; }
+    .pill-cool { background: #d8f8ee; color: #147560; }
+
+    .icon-btn {
+      padding: 4px 10px; border-radius: 11px; border: 2px solid #fff;
+      background: #f2f6ff; color: var(--ink); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 3px 0 rgba(44, 53, 86, 0.12); white-space: nowrap;
+    }
+    .icon-btn:active { transform: translateY(2px); }
+
+    /* Progress bar */
+    .progress-wrap { padding: 5px 14px; display: flex; align-items: center; gap: 10px; }
+    .progress-track { flex: 1; height: 9px; border-radius: 999px; background: #e7eef8; overflow: hidden; border: 2px solid #fff; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3fa2d1, #26a69a); transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .progress-text { font-family: 'Fredoka', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+
+    /* 16:9 Split Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.88fr;
+      gap: clamp(8px, 1.1vw, 14px);
+      min-height: 0;
+      height: 100%;
+    }
+
+    .scene-panel { padding: 0; overflow: hidden; position: relative; min-height: 0; height: 100%; }
+    #scene-canvas { display: block; width: 100%; height: 100%; }
+    .scene-badge {
+      position: absolute; top: 10px; left: 12px;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92); border: 2px solid #fff;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .scene-state-pill {
+      position: absolute; top: 10px; right: 12px;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; border: 2px solid #fff;
+      background: #ffe9d6; color: #b8530c;
+    }
+    .scene-state-pill.rescued { background: #d6f7ee; color: #12705d; }
+
+    /* Right Typing Panel */
+    .play-panel {
+      padding: clamp(10px, 1.4vw, 18px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: clamp(6px, 0.9vw, 11px); text-align: center; min-height: 0; height: 100%;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .play-panel.flash-ok { border-color: #26a69a; box-shadow: 0 0 0 4px rgba(38, 166, 154, 0.22), var(--shadow); }
+    .play-panel.flash-err { border-color: #ff6b81; box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.22), var(--shadow); animation: shake 0.32s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      44% { transform: translateX(7px); }
+      66% { transform: translateX(-4px); }
+      88% { transform: translateX(4px); }
+    }
+
+    .pos-badge { padding: 3px 11px; border-radius: 999px; background: var(--lavender); color: #5b3ec4; font-size: 0.74rem; font-weight: 700; }
+    .vn-meaning { font-family: 'Fredoka', 'Quicksand', sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 700; color: var(--ink); line-height: 1.15; }
+
+    .dashes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px; min-height: 30px; }
+    .dash-box {
+      width: clamp(18px, 1.8vw, 25px); height: clamp(24px, 2.3vw, 32px); border-radius: 7px;
+      border: 2px solid #c5daf4; background: #f5fbff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fredoka', sans-serif; font-size: clamp(0.75rem, 1vw, 0.94rem); font-weight: 700;
+      color: var(--ink-soft); text-transform: uppercase;
+    }
+    .dash-box.revealed { background: #fff3d6; border-color: #f5b642; color: #a65e08; }
+    .dash-box.correct { background: #d5f7ec; border-color: #26a69a; color: #126b5c; }
+    .dash-gap { width: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: #a3b3c9; }
+
+    .input-form { width: 100%; display: flex; gap: 6px; }
+    .word-input {
+      flex: 1; min-width: 0; padding: 9px 12px; border-radius: 14px;
+      border: 2.5px solid #cfe2f7; background: #fff;
+      font-family: 'Fredoka', 'Quicksand', sans-serif; font-size: clamp(0.92rem, 1.25vw, 1.08rem); font-weight: 600;
+      color: var(--ink); outline: none;
+    }
+    .word-input:focus { border-color: #3fa2d1; box-shadow: 0 0 0 3px rgba(63, 162, 209, 0.18); }
+    .word-input.ok { border-color: #26a69a; background: #f0fdf8; }
+    .word-input.err { border-color: #ff6b81; box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.18); }
+
+    .btn {
+      padding: 8px 12px; border: none; border-radius: 13px;
+      font-family: 'Fredoka', 'Quicksand', sans-serif; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      box-shadow: 0 3px 0 rgba(44, 53, 86, 0.16); transition: transform 0.12s ease; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(180deg, #32b89f, #229884); color: #fff; }
+    .btn-next { background: linear-gradient(180deg, #4db0df, #308ec0); color: #fff; }
+    .btn-hint { background: #fff3d6; color: #9c5b08; }
+    .btn-sound { background: #e3f5ff; color: #196b96; }
+    .btn-skip { background: #f2eefc; color: #5f4b9e; }
+
+    .actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .actions-row .btn { padding: 6px 10px; font-size: 0.78rem; border-radius: 11px; }
+
+    .feedback {
+      width: 100%; border-radius: 14px; padding: 8px 11px;
+      text-align: left; font-size: 0.78rem; display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #e4fbf3; border: 2px solid #26a69a; color: #145e50; }
+    .feedback.err { background: #ffeaf0; border: 2px solid #ff6b81; color: #8c263b; }
+    .feedback.skip { background: #fff4e5; border: 2px solid #f59e0b; color: #7c4a08; }
+    .fb-title { font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 700; }
+    .fb-footer { margin-top: 5px; display: flex; justify-content: flex-end; }
+
+    /* Victory Modal Overlay inside 16:9 slide */
+    .victory-modal {
+      position: absolute; inset: 0; z-index: 15;
+      background: rgba(44, 53, 86, 0.36); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .victory-panel {
+      width: min(94%, 760px); max-height: 92%; overflow-y: auto;
+      padding: 18px 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .hidden { display: none !important; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; }
+    .stat-box { background: #f4f9ff; border: 2px solid #e1effc; border-radius: 14px; padding: 7px; }
+    .stat-val { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; text-align: left; }
+    .vocab-card {
+      background: #fff; border: 2px solid #e6f0fa; border-radius: 12px;
+      padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .vocab-card.missed { border-color: #ffd1a6; background: #fff8f0; }
+    .vc-en { font-family: 'Fredoka', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .vc-vn { font-size: 0.72rem; color: var(--ink-soft); font-weight: 600; }
+    .vc-speak { border: none; background: #e3f5ff; color: #196b96; border-radius: 8px; width: 26px; height: 26px; cursor: pointer; font-size: 0.78rem; flex-shrink: 0; }
+
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+    @media (max-aspect-ratio: 4/3) {
+      html, body { overflow: auto; }
+      .slide-stage { width: 100%; height: auto; aspect-ratio: auto; max-height: none; display: flex; flex-direction: column; }
+      .stage-grid { grid-template-columns: 1fr; height: auto; }
+      .scene-panel { height: 230px; }
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="slide-shell">
+    <div class="slide-stage" id="slide-stage">
+      <!-- HUD -->
+      <header class="panel hud">
+        <div class="brand">
+          <div class="brand-icon">🌍</div>
+          <div>
+            <div class="brand-title">Earth Rescue: 12 Missions (16:9 Slide Edition)</div>
+            <div class="brand-sub">Tiếng Anh 11 • Unit 5: Global Warming</div>
+          </div>
+        </div>
+        <div class="stats">
+          <span class="pill pill-mission">🎯 <span id="hud-mission">1/12</span></span>
+          <span class="pill pill-combo">🔥 <span id="hud-combo">0</span></span>
+          <span class="pill pill-cool">🌿 Mát <span id="hud-cool">0%</span></span>
+          <button class="icon-btn" id="btn-mute" title="Bật/Tắt âm thanh">🔊</button>
+          <button class="icon-btn" id="btn-fullscreen" title="Toàn màn hình cho Canva">⛶ Fullscreen</button>
+        </div>
+      </header>
+
+      <!-- Progress -->
+      <div class="panel progress-wrap" id="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">Nhiệm vụ 1/12</div>
+      </div>
+
+      <!-- 16:9 Split Stage -->
+      <div class="stage-grid" id="stage-grid">
+        <section class="panel scene-panel">
+          <div class="scene-badge" id="scene-badge">Mission 1 • Những đợt nắng nóng</div>
+          <div class="scene-state-pill" id="scene-state-pill">⚠️ Đang cần giải cứu</div>
+          <canvas id="scene-canvas"></canvas>
+        </section>
+
+        <main class="panel play-panel" id="play-panel">
+          <div class="pos-badge" id="pos-badge">n. (số nhiều)</div>
+          <div class="vn-meaning" id="vn-meaning">Những đợt nắng nóng</div>
+          <div class="dashes" id="dashes"></div>
+
+          <form class="input-form" id="answer-form" autocomplete="off">
+            <input
+              type="text"
+              id="word-input"
+              class="word-input"
+              placeholder="Gõ từ tiếng Anh..."
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary" id="btn-check">Kiểm tra ✓</button>
+          </form>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-hint" id="btn-hint">💡 Gợi ý (<span id="hint-left">3</span>)</button>
+            <button type="button" class="btn btn-sound" id="btn-speak">🔊 Nghe</button>
+            <button type="button" class="btn btn-skip" id="btn-skip">⏭️ Bỏ qua</button>
+          </div>
+
+          <div class="feedback" id="feedback">
+            <div class="fb-title" id="fb-title"></div>
+            <div id="fb-desc"></div>
+            <div class="fb-footer">
+              <button type="button" class="btn btn-next" id="btn-next">Tiếp theo →</button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Victory Modal Overlay -->
+      <section class="victory-modal hidden" id="victory-modal">
+        <div class="panel victory-panel">
+          <div style="font-size:1.8rem;">🎉🌍🌈</div>
+          <h2 class="font-cute" style="font-size:1.45rem; margin:0;">Hoàn thành 12 nhiệm vụ cứu Trái Đất!</h2>
+          <div class="summary-stats">
+            <div class="stat-box"><div class="stat-val" id="sum-score">0</div><div class="stat-lbl">Điểm số</div></div>
+            <div class="stat-box"><div class="stat-val" id="sum-acc">0%</div><div class="stat-lbl">Chính xác</div></div>
+            <div class="stat-box"><div class="stat-val" id="sum-combo">0</div><div class="stat-lbl">Max Combo</div></div>
+          </div>
+          <div class="vocab-grid" id="vocab-summary"></div>
+          <button type="button" class="btn btn-primary" id="btn-replay">🔄 Chơi lại 12 nhiệm vụ</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const MISSIONS = [
+      { id: "heatwaves", word: "Heatwaves", pos: "n. (số nhiều)", vn: "Những đợt nắng nóng", sceneLabel: "Mission 1 • Những đợt nắng nóng", note: "Bật dù che nắng và phun sương mát cho bạn thỏ." },
+      { id: "sealevels", word: "Sea levels", pos: "n. (số nhiều)", vn: "mực nước biển", sceneLabel: "Mission 2 • Mực nước biển", note: "Hạ mực nước biển & mở cầu vồng cho rùa biển." },
+      { id: "icecaps", word: "Melting ice caps", pos: "n. phrase", vn: "băng tan ở hai cực", sceneLabel: "Mission 3 • Băng tan ở hai cực", note: "Hàn gắn tảng băng và mang tuyết mát cho Mochi." },
+      { id: "transport", word: "Public transport", pos: "n. phrase", vn: "phương tiện giao thông công cộng", sceneLabel: "Mission 4 • Giao thông công cộng", note: "Xe buýt điện xanh thay thế xe khói bụi." },
+      { id: "renewable", word: "Renewable energy", pos: "n. phrase", vn: "năng lượng tái tạo", sceneLabel: "Mission 5 • Năng lượng tái tạo", note: "Tua-bin gió quay nhanh và pin mặt trời sáng rực." },
+      { id: "fossil", word: "Fossil fuels", pos: "n. phrase", vn: "nhiên liệu hóa thạch", sceneLabel: "Mission 6 • Nhiên liệu hóa thạch", note: "Tắt ống khói nhà máy và trồng cây xanh." },
+      { id: "atmosphere", word: "Atmosphere", pos: "n. (danh từ)", vn: "bầu khí quyển", sceneLabel: "Mission 7 • Bầu khí quyển", note: "Khôi phục lớp khiên bảo vệ Trái Đất." },
+      { id: "temperature", word: "Temperature", pos: "n. (danh từ)", vn: "nhiệt độ", sceneLabel: "Mission 8 • Nhiệt độ", note: "Hạ cột nhiệt kế từ đỏ rực về xanh mát." },
+      { id: "environment", word: "Environment", pos: "n. (danh từ)", vn: "môi trường", sceneLabel: "Mission 9 • Môi trường", note: "Mầm non vươn cao và hoa nở khắp ngọn đồi." },
+      { id: "pollution", word: "Pollution", pos: "n. (danh từ)", vn: "sự ô nhiễm", sceneLabel: "Mission 10 • Sự ô nhiễm", note: "Dọn sạch rác thải cho dòng sông và cá nhỏ." },
+      { id: "deforestation", word: "Deforestation", pos: "n. (danh từ)", vn: "nạn phá rừng", sceneLabel: "Mission 11 • Nạn phá rừng", note: "Trồng lại cánh rừng xanh cho sóc và chim." },
+      { id: "greenhouse", word: "Greenhouse effect", pos: "n. phrase", vn: "hiệu ứng nhà kính", sceneLabel: "Mission 12 • Hiệu ứng nhà kính", note: "Giải tỏa lớp mây giữ nhiệt quanh Trái Đất." }
+    ];
+
+    // =========================================================================
+    // WEB AUDIO API
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null, muted = false;
+      function ensure() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+      function tone(f, type, d, delay = 0, v = 0.08) {
+        if (muted) return;
+        try {
+          const c = ensure(), o = c.createOscillator(), g = c.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, c.currentTime + delay);
+          g.gain.setValueAtTime(v, c.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + d);
+          o.connect(g); g.connect(c.destination);
+          o.start(c.currentTime + delay); o.stop(c.currentTime + delay + d);
+        } catch (_) {}
+      }
+      return {
+        toggle() { muted = !muted; return muted; },
+        pop() { tone(520, "sine", 0.08, 0, 0.06); },
+        ok() { tone(523, "triangle", 0.12, 0); tone(659, "triangle", 0.14, 0.08); tone(784, "sine", 0.22, 0.16); },
+        boop() { tone(220, "sine", 0.12, 0); tone(180, "triangle", 0.15, 0.09); },
+        win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, "triangle", 0.25, i * 0.09)); }
+      };
+    })();
+
+    // =========================================================================
+    // 12 UNIQUE ANIMATED HTML5 CANVAS SCENES
+    // =========================================================================
+    const Scene = (() => {
+      const canvas = document.getElementById("scene-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 720, h = 245, t = 0;
+      let sceneId = "heatwaves";
+      let r = 0;        // rescue progress 0 (danger) -> 1 (rescued)
+      let rTarget = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(280, rect.width); h = Math.max(190, rect.height);
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function setScene(id, rescued = false) {
+        sceneId = id;
+        rTarget = rescued ? 1 : 0;
+        if (!rescued) r = 0;
+      }
+
+      function setRescued(val) { rTarget = val ? 1 : 0; }
+
+      function lerp(a, b, k) { return a + (b - a) * k; }
+      function lerpCol(c1, c2, k) {
+        const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+        const rr = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, k));
+        const gg = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, k));
+        const bb = Math.round(lerp(a & 255, b & 255, k));
+        return `rgb(${rr},${gg},${bb})`;
+      }
+
+      function face(x, y, happy = true, size = 1) {
+        ctx.save();
+        ctx.translate(x, y); ctx.scale(size, size);
+        ctx.fillStyle = "#2c3556";
+        ctx.beginPath(); ctx.arc(-7, -2, 2.6, 0, 6.28); ctx.arc(7, -2, 2.6, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#ff9eb5";
+        ctx.beginPath(); ctx.ellipse(-12, 3, 4, 2.5, 0, 0, 6.28); ctx.ellipse(12, 3, 4, 2.5, 0, 0, 6.28); ctx.fill();
+        ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath();
+        if (happy) ctx.arc(0, 2, 5.5, 0.15 * Math.PI, 0.85 * Math.PI);
+        else ctx.arc(0, 9, 5, 1.18 * Math.PI, 1.82 * Math.PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCloud(x, y, s, col) {
+        ctx.save(); ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(x, y, 16 * s, 0, 6.28);
+        ctx.arc(x + 16 * s, y + 3 * s, 13 * s, 0, 6.28);
+        ctx.arc(x - 16 * s, y + 4 * s, 12 * s, 0, 6.28);
+        ctx.fill(); ctx.restore();
+      }
+
+      function drawTree(x, y, scale, col = "#63cf99") {
+        if (scale <= 0.05) return;
+        ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+        ctx.fillStyle = "#9c6f4f"; ctx.fillRect(-5, -36, 10, 36);
+        ctx.fillStyle = col; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, -48, 22, 0, 6.28); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-14, -36, 14, 0, 6.28); ctx.arc(14, -36, 14, 0, 6.28); ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFlower(x, y, col, s) {
+        if (s <= 0.05) return;
+        ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+        ctx.fillStyle = col;
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 6.28) / 5;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * 5, Math.sin(a) * 5, 4, 0, 6.28); ctx.fill();
+        }
+        ctx.fillStyle = "#ffe07d"; ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, 6.28); ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        t++;
+        r = lerp(r, rTarget, 0.065);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, gy = h - 42;
+
+        if (sceneId === "heatwaves") {
+          ctx.fillStyle = lerpCol("#ffbe98", "#cfefff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = lerpCol("#f5d7c4", "#e3eef7", r); ctx.fillRect(0, gy, w, 50);
+          // Blazing Sun
+          ctx.fillStyle = lerpCol("#ff7b54", "#ffe484", r);
+          ctx.beginPath(); ctx.arc(w - 78, 54, 30, 0, 6.28); ctx.fill();
+          ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2; ctx.stroke();
+          face(w - 78, 56, true, 0.9);
+          // Bunny fanning
+          const bx = cx, by = gy - 28;
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(bx - 10, by - 28, 7, 18, -0.15, 0, 6.28); ctx.ellipse(bx + 10, by - 28, 7, 18, 0.15, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(bx, by, 22, 0, 6.28); ctx.fill(); ctx.stroke();
+          face(bx, by + 2, r > 0.4, 0.95);
+          // Fan
+          ctx.save(); ctx.translate(bx + 24, by + 8); ctx.rotate(Math.sin(t * 0.25) * 0.4);
+          ctx.fillStyle = "#ffd6e0"; ctx.beginPath(); ctx.arc(0, -8, 12, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.restore();
+          // Pastel Umbrella pops in on rescue
+          if (r > 0.05) {
+            ctx.save(); ctx.translate(bx, by - 46 - (1 - r) * 60); ctx.scale(r, r);
+            ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 52); ctx.stroke();
+            ctx.fillStyle = "#95e1d3"; ctx.beginPath(); ctx.arc(0, 0, 48, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.restore();
+            drawCloud(cx - 120, 58, 1, "rgba(255,255,255,0.9)");
+            drawCloud(cx + 100, 74, 0.85, "rgba(255,255,255,0.85)");
+          }
+        }
+        else if (sceneId === "sealevels") {
+          ctx.fillStyle = lerpCol("#d8e6f5", "#c8f1ff", r); ctx.fillRect(0, 0, w, h);
+          // Rainbow on rescue
+          if (r > 0.15) {
+            ["#ff9eb5", "#ffe082", "#8ce0c3", "#8cc9f0"].forEach((col, i) => {
+              ctx.save(); ctx.globalAlpha = r * 0.8; ctx.strokeStyle = col; ctx.lineWidth = 8;
+              ctx.beginPath(); ctx.arc(cx, gy + 12, 128 - i * 9, Math.PI, 0); ctx.stroke(); ctx.restore();
+            });
+          }
+          // Sand island
+          const iw = lerp(70, 145, r);
+          ctx.fillStyle = "#ffe5b4"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx, gy - 6, iw, 24, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+          // Boardwalk planks when rescued
+          if (r > 0.2) {
+            ctx.fillStyle = "#d9a773";
+            for (let i = -3; i <= 3; i++) ctx.fillRect(cx + i * 24 - 10, gy - 12, 20, 8);
+          }
+          // Cute turtle
+          ctx.fillStyle = "#63cf99"; ctx.beginPath(); ctx.ellipse(cx - 24, gy - 26, 22, 14, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#a3e6c5"; ctx.beginPath(); ctx.arc(cx - 4, gy - 28, 9, 0, 6.28); ctx.fill(); ctx.stroke();
+          // Crab
+          ctx.fillStyle = "#ff8fa3"; ctx.beginPath(); ctx.arc(cx + 34, gy - 24, 10, 0, 6.28); ctx.fill(); ctx.stroke();
+          // Waves lower with rescue
+          const seaY = lerp(gy - 22, gy + 10, r);
+          ctx.fillStyle = "#6ec6ea"; ctx.beginPath(); ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 24) ctx.lineTo(x, seaY + Math.sin(x * 0.04 + t * 0.07) * 5);
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        }
+        else if (sceneId === "icecaps") {
+          ctx.fillStyle = lerpCol("#d8e6f3", "#c8f2ff", r); ctx.fillRect(0, 0, w, h);
+          const seaY = gy + 4;
+          ctx.fillStyle = "#5fb8e0"; ctx.fillRect(0, seaY, w, 60);
+          // Iceberg
+          ctx.fillStyle = "#e8faff"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(cx - 110, seaY + 12); ctx.lineTo(cx - 78, seaY - 26); ctx.lineTo(cx + 78, seaY - 26); ctx.lineTo(cx + 110, seaY + 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Cracks heal
+          ctx.strokeStyle = r > 0.5 ? "#57d1b6" : "#4b9ec2"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(cx - 16, seaY - 26); ctx.lineTo(cx - 6, seaY - 4); ctx.lineTo(cx - 18, seaY + 10); ctx.stroke();
+          // Polar bear Mochi
+          const jump = r > 0.5 ? Math.abs(Math.sin(t * 0.2)) * 22 : 0;
+          const my = seaY - 44 - jump;
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#2c3556";
+          ctx.beginPath(); ctx.arc(cx - 26, my - 15, 7, 0, 6.28); ctx.arc(cx + 6, my - 15, 7, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx - 10, my, 24, 19, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+          face(cx - 10, my + 2, r > 0.35, 0.9);
+          // Penguin
+          ctx.fillStyle = "#2c3556"; ctx.beginPath(); ctx.ellipse(cx + 42, seaY - 38 - jump * 0.5, 11, 15, 0, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(cx + 42, seaY - 35 - jump * 0.5, 7, 10, 0, 0, 6.28); ctx.fill();
+          // Snowflakes
+          if (r > 0.2) {
+            ctx.fillStyle = "#fff";
+            for (let i = 0; i < 16; i++) {
+              const sx = (i * 57 + t * 0.8) % w;
+              const sy = (i * 33 + t * 1.6) % (h - 20);
+              ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, 6.28); ctx.fill();
+            }
+          }
+        }
+        else if (sceneId === "transport") {
+          ctx.fillStyle = lerpCol("#d5d5de", "#d4f4ff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#828aa0"; ctx.fillRect(0, gy - 8, w, 50);
+          ctx.fillStyle = "#fff"; for (let x = 0; x < w; x += 44) ctx.fillRect(x, gy + 14, 22, 4);
+          if (r < 0.5) {
+            // Smoking cars
+            [cx - 85, cx, cx + 85].forEach((x, i) => {
+              ctx.fillStyle = ["#ff9aa2", "#ffb7b2", "#c5c5d8"][i];
+              ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.roundRect(x - 26, gy - 32, 52, 24, 8); ctx.fill(); ctx.stroke();
+              drawCloud(x - 32, gy - 44 - (t % 24) * 0.7, 0.5, "rgba(110,110,130,0.55)");
+            });
+          } else {
+            // Cute smiling green electric bus
+            const bx = ((t * 2.5) % (w + 180)) - 90;
+            ctx.fillStyle = "#5ed6a6"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(bx - 64, gy - 62, 128, 54, 16); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#e3f8ff";
+            for (let i = 0; i < 3; i++) ctx.fillRect(bx - 48 + i * 32, gy - 48, 24, 20);
+            ctx.fillStyle = "#2c3556";
+            ctx.beginPath(); ctx.arc(bx - 36, gy - 8, 10, 0, 6.28); ctx.arc(bx + 36, gy - 8, 10, 0, 6.28); ctx.fill();
+            face(bx + 54, gy - 34, true, 0.55);
+            [cx - 120, cx - 30, cx + 60, cx + 140].forEach(fx => drawFlower(fx, gy - 12, "#ff9eb5", r));
+          }
+        }
+        else if (sceneId === "renewable") {
+          ctx.fillStyle = lerpCol("#b4bed4", "#d9f4ff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = lerpCol("#94b59e", "#76d69d", r);
+          ctx.beginPath(); ctx.ellipse(cx, gy + 44, w * 0.72, 86, 0, 0, 6.28); ctx.fill();
+          // Solar panels
+          [cx - 115, cx + 92].forEach(px => {
+            ctx.save(); ctx.translate(px, gy - 14); ctx.rotate(-0.22);
+            ctx.fillStyle = r > 0.35 ? "#38bdf8" : "#64748b";
+            ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+            ctx.fillRect(-26, -12, 52, 22); ctx.strokeRect(-26, -12, 52, 22);
+            ctx.restore();
+          });
+          // Village cottages
+          [cx - 64, cx + 46].forEach(hx => {
+            ctx.fillStyle = "#fff3e6"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+            ctx.fillRect(hx - 20, gy - 34, 40, 30); ctx.strokeRect(hx - 20, gy - 34, 40, 30);
+            ctx.fillStyle = "#ff9eb5"; ctx.beginPath(); ctx.moveTo(hx - 26, gy - 34); ctx.lineTo(hx, gy - 58); ctx.lineTo(hx + 26, gy - 34); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = r > 0.35 ? "#ffe066" : "#8089a3";
+            ctx.fillRect(hx - 8, gy - 22, 16, 12);
+          });
+          // Spinning wind turbine
+          const tx = cx - 8, ty = gy - 96;
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(tx, gy); ctx.lineTo(tx, ty); ctx.stroke();
+          ctx.save(); ctx.translate(tx, ty); ctx.rotate(t * lerp(0.01, 0.13, r));
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 1.8;
+          for (let i = 0; i < 3; i++) {
+            ctx.rotate(6.28 / 3);
+            ctx.beginPath(); ctx.ellipse(0, -24, 5.5, 22, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        else if (sceneId === "fossil") {
+          ctx.fillStyle = lerpCol("#b9bec9", "#c8f0ff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = lerpCol("#96a39a", "#7ad9a3", r); ctx.fillRect(0, gy - 6, w, 50);
+          // Factory
+          ctx.fillStyle = "#9da4b8"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+          ctx.fillRect(cx - 56, gy - 60, 112, 56); ctx.strokeRect(cx - 56, gy - 60, 112, 56);
+          ctx.fillRect(cx + 18, gy - 112, 24, 52); ctx.strokeRect(cx + 18, gy - 112, 24, 52);
+          // Smoke clears on rescue
+          if (r < 0.75) {
+            drawCloud(cx + 30 - r * 80, gy - 128 - (t % 20), 1.1 * (1 - r), "rgba(105,105,120,0.7)");
+            drawCloud(cx - 10 - r * 120, gy - 148, 0.9 * (1 - r), "rgba(120,120,138,0.6)");
+          } else {
+            ctx.fillStyle = "#ffe484"; ctx.beginPath(); ctx.arc(w - 80, 52, 28, 0, 6.28); ctx.fill(); ctx.stroke();
+            drawTree(cx - 120, gy, r); drawTree(cx + 115, gy, r);
+          }
+        }
+        else if (sceneId === "atmosphere") {
+          ctx.fillStyle = "#2c3556"; ctx.fillRect(0, 0, w, h);
+          // Twinkling stars
+          ctx.fillStyle = "#fff";
+          for (let i = 0; i < 26; i++) {
+            const sx = (i * 89) % w, sy = (i * 53) % h;
+            ctx.globalAlpha = 0.4 + Math.sin(t * 0.08 + i) * 0.4;
+            ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, 6.28); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          // Earth
+          ctx.fillStyle = "#5fc2f0"; ctx.beginPath(); ctx.arc(cx, h / 2, 56, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#6ed6a0";
+          ctx.beginPath(); ctx.arc(cx - 18, h / 2 - 10, 22, 0, 6.28); ctx.arc(cx + 22, h / 2 + 16, 18, 0, 6.28); ctx.fill();
+          face(cx, h / 2 + 4, r > 0.3, 1.05);
+          // Shield bubble restores
+          ctx.strokeStyle = r > 0.4 ? "#64f0e0" : "#ff8fa3";
+          ctx.lineWidth = lerp(2.5, 7, r);
+          if (r < 0.4) ctx.setLineDash([12, 10]);
+          ctx.beginPath(); ctx.arc(cx, h / 2, 74, 0, 6.28); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        else if (sceneId === "temperature") {
+          ctx.fillStyle = lerpCol("#ffd1cc", "#d4f3ff", r); ctx.fillRect(0, 0, w, h);
+          const tx = cx, ty = gy - 12;
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(tx - 18, ty - 140, 36, 130, 18); ctx.fill(); ctx.stroke();
+          const col = lerpCol("#ff5c72", "#4cc3f0", r);
+          const fh = lerp(110, 46, r);
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.roundRect(tx - 10, ty - 12 - fh, 20, fh, 10); ctx.fill();
+          ctx.beginPath(); ctx.arc(tx, ty - 8, 30, 0, 6.28); ctx.fill(); ctx.stroke();
+          face(tx, ty - 8, r > 0.4, 1.0);
+          if (r > 0.5) {
+            ctx.fillStyle = "#ffe082"; ctx.fillRect(tx - 26, ty - 34, 52, 8);
+          }
+        }
+        else if (sceneId === "environment") {
+          ctx.fillStyle = lerpCol("#f0e1cf", "#d6f5ff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = lerpCol("#c9a98b", "#78db9e", r);
+          ctx.beginPath(); ctx.ellipse(cx, gy + 48, 220, 96, 0, 0, 6.28); ctx.fill();
+          // Sprout
+          ctx.strokeStyle = "#2ca36c"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(cx, gy - 20); ctx.lineTo(cx, gy - 54 - r * 14); ctx.stroke();
+          ctx.fillStyle = "#5ad496"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx - 16, gy - 60 - r * 14, 14, 8, -0.4, 0, 6.28); ctx.ellipse(cx + 16, gy - 60 - r * 14, 14, 8, 0.4, 0, 6.28); ctx.fill(); ctx.stroke();
+          face(cx, gy - 32, r > 0.35, 0.85);
+          if (r > 0.25) {
+            [cx - 105, cx - 55, cx + 55, cx + 108].forEach((fx, i) => drawFlower(fx, gy - 22 + (i % 2) * 8, i % 2 ? "#ff9eb5" : "#ffd166", r));
+          }
+        }
+        else if (sceneId === "pollution") {
+          ctx.fillStyle = lerpCol("#c9cfd9", "#d6f5ff", r); ctx.fillRect(0, 0, w, h);
+          const wy = 78;
+          ctx.fillStyle = lerpCol("#8d99a6", "#5ed6e8", r); ctx.fillRect(0, wy, w, h - wy);
+          // Cute fish
+          const fx = cx + Math.sin(t * 0.05) * 45;
+          const fy = wy + 66 - (r > 0.6 ? Math.abs(Math.sin(t * 0.14)) * 22 : 0);
+          ctx.fillStyle = "#ff9f7f"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(fx, fy, 26, 16, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(fx - 24, fy); ctx.lineTo(fx - 38, fy - 12); ctx.lineTo(fx - 38, fy + 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+          face(fx + 6, fy + 2, r > 0.4, 0.65);
+          if (r < 0.65) {
+            ctx.fillStyle = "#d9d9e3";
+            ctx.fillRect(cx - 110, wy + 28, 16, 22);
+            ctx.fillRect(cx + 95, wy + 34, 16, 22);
+          } else {
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+            [cx - 80, cx, cx + 80].forEach((bx, i) => {
+              ctx.beginPath(); ctx.arc(bx, wy + 90 - ((t + i * 25) % 70), 6, 0, 6.28); ctx.stroke();
+            });
+          }
+        }
+        else if (sceneId === "deforestation") {
+          ctx.fillStyle = lerpCol("#edd9c7", "#d9f7ff", r); ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = lerpCol("#d1b299", "#81de9f", r); ctx.fillRect(0, gy - 4, w, 50);
+          // Stumps turning into lush trees
+          [cx - 110, cx - 35, cx + 45, cx + 115].forEach(tx => {
+            ctx.fillStyle = "#9c6f4f"; ctx.fillRect(tx - 10, gy - 16, 20, 16);
+            drawTree(tx, gy, r);
+          });
+          // Cute squirrel / koala
+          ctx.fillStyle = "#c99b7c"; ctx.strokeStyle = "#2c3556"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cx, gy - 22, 18, 0, 6.28); ctx.fill(); ctx.stroke();
+          face(cx, gy - 20, r > 0.4, 0.8);
+          if (r > 0.45) {
+            ctx.fillStyle = "#5bc0eb";
+            ctx.beginPath(); ctx.ellipse(cx + 76, 62 + Math.sin(t * 0.12) * 8, 11, 8, 0, 0, 6.28); ctx.fill();
+          }
+        }
+        else { // greenhouse
+          ctx.fillStyle = lerpCol("#ffe3c7", "#d4f2ff", r); ctx.fillRect(0, 0, w, h);
+          // Earth
+          ctx.fillStyle = "#62c4ed"; ctx.beginPath(); ctx.arc(cx, h / 2, 54, 0, 6.28); ctx.fill();
+          ctx.fillStyle = "#6ed6a0"; ctx.beginPath(); ctx.arc(cx - 16, h / 2 - 8, 20, 0, 6.28); ctx.fill();
+          face(cx, h / 2 + 4, r > 0.35, 1.0);
+          // Trapped CO2 clouds dispersing
+          const spread = lerp(68, 165, r);
+          if (r < 0.9) {
+            drawCloud(cx - spread, h / 2 - 18, 0.95 * (1 - r * 0.6), "rgba(130,122,148,0.65)");
+            drawCloud(cx + spread, h / 2 + 12, 0.9 * (1 - r * 0.6), "rgba(130,122,148,0.65)");
+            drawCloud(cx, h / 2 - spread * 0.9, 0.8 * (1 - r * 0.6), "rgba(130,122,148,0.6)");
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      render();
+      return { setScene, setRescued };
+    })();
+
+    // =========================================================================
+    // CONFETTI
+    // =========================================================================
+    const Confetti = (() => {
+      const c = document.getElementById("confetti-canvas"), ctx = c.getContext("2d");
+      let ps = [], anim = null;
+      function start() {
+        c.width = window.innerWidth; c.height = window.innerHeight;
+        const cols = ["#26a69a", "#3fa2d1", "#ffd166", "#ff8fa3", "#a78bfa"];
+        ps = Array.from({ length: 85 }, () => ({
+          x: Math.random() * c.width, y: Math.random() * -c.height * 0.6,
+          w: 7 + Math.random() * 5, h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 2.2, vy: 2 + Math.random() * 3,
+          col: cols[Math.floor(Math.random() * cols.length)], rot: Math.random() * 6
+        }));
+        function loop() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ps.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.rot += 0.08;
+            if (p.y > c.height + 20) { p.y = -15; p.x = Math.random() * c.width; }
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          });
+          anim = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+      function stop() { if (anim) cancelAnimationFrame(anim); anim = null; ctx.clearRect(0, 0, c.width, c.height); }
+      return { start, stop };
+    })();
+
+    // =========================================================================
+    // GAME CONTROLLER
+    // =========================================================================
+    const Game = (() => {
+      let state = {
+        idx: 0, score: 0, combo: 0, maxCombo: 0, firstTry: 0,
+        hintsLeft: 3, revealed: new Set(), missed: new Set(),
+        answered: false, wrongThis: false, advanceTimer: null
+      };
+
+      const el = {
+        mission: document.getElementById("hud-mission"),
+        combo: document.getElementById("hud-combo"),
+        cool: document.getElementById("hud-cool"),
+        pFill: document.getElementById("progress-fill"),
+        pText: document.getElementById("progress-text"),
+        pWrap: document.getElementById("progress-wrap"),
+        sBadge: document.getElementById("scene-badge"),
+        sState: document.getElementById("scene-state-pill"),
+        play: document.getElementById("play-panel"),
+        victory: document.getElementById("victory-panel"),
+        pos: document.getElementById("pos-badge"),
+        vn: document.getElementById("vn-meaning"),
+        dashes: document.getElementById("dashes"),
+        input: document.getElementById("word-input"),
+        form: document.getElementById("answer-form"),
+        btnCheck: document.getElementById("btn-check"),
+        btnHint: document.getElementById("btn-hint"),
+        hintLeft: document.getElementById("hint-left"),
+        btnSpeak: document.getElementById("btn-speak"),
+        btnSkip: document.getElementById("btn-skip"),
+        btnNext: document.getElementById("btn-next"),
+        fb: document.getElementById("feedback"),
+        fbTitle: document.getElementById("fb-title"),
+        fbDesc: document.getElementById("fb-desc"),
+        mute: document.getElementById("btn-mute"),
+        replay: document.getElementById("btn-replay")
+      };
+
+      const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US"; u.rate = 0.9;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      }
+
+      function updateHud() {
+        const done = state.idx + (state.answered ? 1 : 0);
+        el.mission.textContent = `${Math.min(state.idx + 1, 12)}/12`;
+        el.combo.textContent = state.combo;
+        el.cool.textContent = `${Math.round((done / 12) * 100)}%`;
+        el.pFill.style.width = `${(done / 12) * 100}%`;
+        el.pText.textContent = `Nhiệm vụ ${Math.min(state.idx + 1, 12)}/12`;
+      }
+
+      function renderDashes(showAll = false) {
+        const word = MISSIONS[state.idx].word;
+        el.dashes.innerHTML = "";
+        for (let i = 0; i < word.length; i++) {
+          const ch = word[i];
+          if (ch === " ") {
+            const gap = document.createElement("div");
+            gap.className = "dash-gap"; gap.textContent = "·";
+            el.dashes.appendChild(gap); continue;
+          }
+          const b = document.createElement("div");
+          b.className = "dash-box";
+          if (showAll) { b.textContent = ch; b.classList.add("correct"); }
+          else if (state.revealed.has(i)) { b.textContent = ch; b.classList.add("revealed"); }
+          else b.textContent = "_";
+          el.dashes.appendChild(b);
+        }
+      }
+
+      function loadMission() {
+        clearTimeout(state.advanceTimer);
+        const m = MISSIONS[state.idx];
+        state.answered = false; state.wrongThis = false;
+        state.hintsLeft = 3; state.revealed.clear();
+
+        el.sBadge.textContent = m.sceneLabel;
+        el.sState.textContent = "⚠️ Đang cần giải cứu";
+        el.sState.className = "scene-state-pill";
+        el.pos.textContent = m.pos;
+        el.vn.textContent = m.vn;
+        el.input.value = ""; el.input.disabled = false; el.input.className = "word-input";
+        el.btnCheck.disabled = false; el.btnHint.disabled = false; el.btnSkip.disabled = false;
+        el.hintLeft.textContent = 3;
+        el.play.classList.remove("flash-ok", "flash-err");
+        el.fb.className = "feedback";
+
+        Scene.setScene(m.id, false);
+        renderDashes(false);
+        updateHud();
+        setTimeout(() => el.input.focus(), 40);
+      }
+
+      function next() {
+        clearTimeout(state.advanceTimer);
+        if (state.idx + 1 < MISSIONS.length) {
+          state.idx++;
+          loadMission();
+        } else {
+          showVictory();
+        }
+      }
+
+      function check(e) {
+        if (e) e.preventDefault();
+        if (state.answered) { next(); return; }
+        const m = MISSIONS[state.idx];
+        const guess = norm(el.input.value);
+        if (!guess) { el.input.focus(); return; }
+
+        if (guess === norm(m.word)) {
+          state.answered = true;
+          state.combo++;
+          state.maxCombo = Math.max(state.maxCombo, state.combo);
+          if (!state.wrongThis) state.firstTry++;
+          state.score += Math.max(50, 100 + Math.min(state.combo, 5) * 15 - (3 - state.hintsLeft) * 15);
+
+          SFX.ok();
+          speak(m.word);
+          Scene.setRescued(true);
+          el.sState.textContent = "✨ Đã giải cứu!";
+          el.sState.className = "scene-state-pill rescued";
+          el.play.classList.add("flash-ok");
+          el.input.classList.add("ok");
+          el.input.disabled = true;
+          el.btnCheck.disabled = true; el.btnHint.disabled = true; el.btnSkip.disabled = true;
+          renderDashes(true);
+
+          el.fb.className = "feedback ok show";
+          el.fbTitle.textContent = `✅ Tuyệt vời! ${m.word}`;
+          el.fbDesc.textContent = m.note;
+          updateHud();
+
+          state.advanceTimer = setTimeout(next, 1900);
+        } else {
+          state.wrongThis = true; state.combo = 0;
+          SFX.boop();
+          el.play.classList.remove("flash-err"); void el.play.offsetWidth; el.play.classList.add("flash-err");
+          el.input.classList.remove("err"); void el.input.offsetWidth; el.input.classList.add("err");
+          el.fb.className = "feedback err show";
+          el.fbTitle.textContent = "❌ Chưa đúng rồi, thử lại nhé!";
+          el.fbDesc.textContent = "Nhấn 💡 Gợi ý nếu bạn muốn mở thêm 1 chữ cái.";
+          updateHud();
+          el.input.focus(); el.input.select();
+        }
+      }
+
+      function hint() {
+        if (state.answered || state.hintsLeft <= 0) return;
+        const word = MISSIONS[state.idx].word;
+        for (let i = 0; i < word.length; i++) {
+          if (word[i] !== " " && !state.revealed.has(i)) {
+            state.revealed.add(i); break;
+          }
+        }
+        state.hintsLeft--;
+        el.hintLeft.textContent = state.hintsLeft;
+        if (state.hintsLeft === 0) el.btnHint.disabled = true;
+        SFX.pop();
+        renderDashes(false);
+        el.input.focus();
+      }
+
+      function skip() {
+        if (state.answered) return;
+        const m = MISSIONS[state.idx];
+        state.answered = true; state.combo = 0;
+        state.missed.add(m.id);
+        SFX.boop();
+        speak(m.word);
+        Scene.setRescued(true);
+        el.sState.textContent = "⏭️ Đã bỏ qua";
+        el.input.disabled = true;
+        el.btnCheck.disabled = true; el.btnHint.disabled = true; el.btnSkip.disabled = true;
+        renderDashes(true);
+        el.fb.className = "feedback skip show";
+        el.fbTitle.textContent = `Đáp án: ${m.word}`;
+        el.fbDesc.textContent = m.note;
+        updateHud();
+      }
+
+      function showVictory() {
+        el.play.classList.add("hidden");
+        el.pWrap.classList.add("hidden");
+        document.getElementById("victory-modal").classList.remove("hidden");
+        SFX.win();
+        Confetti.start();
+
+        document.getElementById("sum-score").textContent = state.score;
+        document.getElementById("sum-acc").textContent = `${Math.round((state.firstTry / 12) * 100)}%`;
+        document.getElementById("sum-combo").textContent = state.maxCombo;
+
+        const grid = document.getElementById("vocab-summary");
+        grid.innerHTML = MISSIONS.map(m => `
+          <div class="vocab-card ${state.missed.has(m.id) ? "missed" : ""}">
+            <div>
+              <div class="vc-en">${m.word}</div>
+              <div class="vc-vn">${m.vn}</div>
+            </div>
+            <button type="button" class="vc-speak" onclick="Game.speakWord('${m.word}')" title="Nghe phát âm">🔊</button>
+          </div>
+        `).join("");
+      }
+
+      function restart() {
+        Confetti.stop();
+        state = { idx: 0, score: 0, combo: 0, maxCombo: 0, firstTry: 0, hintsLeft: 3, revealed: new Set(), missed: new Set(), answered: false, wrongThis: false, advanceTimer: null };
+        document.getElementById("victory-modal").classList.add("hidden");
+        el.play.classList.remove("hidden");
+        el.pWrap.classList.remove("hidden");
+        loadMission();
+      }
+
+      const btnFs = document.getElementById("btn-fullscreen");
+      btnFs.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.getElementById("slide-stage").requestFullscreen();
+            btnFs.textContent = "✕ Exit FS";
+          } else {
+            await document.exitFullscreen();
+            btnFs.textContent = "⛶ Fullscreen";
+          }
+        } catch (_) {}
+      });
+      document.addEventListener("fullscreenchange", () => {
+        btnFs.textContent = document.fullscreenElement ? "✕ Exit FS" : "⛶ Fullscreen";
+        window.dispatchEvent(new Event("resize"));
+      });
+
+      el.form.addEventListener("submit", check);
+      el.btnHint.addEventListener("click", hint);
+      el.btnSpeak.addEventListener("click", () => speak(MISSIONS[state.idx].word));
+      el.btnSkip.addEventListener("click", skip);
+      el.btnNext.addEventListener("click", next);
+      el.replay.addEventListener("click", restart);
+      el.mute.addEventListener("click", () => { el.mute.textContent = SFX.toggle() ? "🔇" : "🔊"; });
+
+      loadMission();
+      return { speakWord: speak };
+    })();
+  </script>
+</body>
+</html>
