@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Rescue: 12 Missions — Unit 5 Global Warming (16:9)</title>
+  <style>
+    :root {
+      --bg-top: #dff4ff;
+      --bg-bottom: #fff6e5;
+      --card: #ffffff;
+      --ink: #253047;
+      --muted: #64748b;
+      --accent: #2ea89a;
+      --accent-dark: #1f7d72;
+      --ok: #22a06b;
+      --err: #e11d48;
+      --border: #dce7f2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 20px rgba(37, 48, 71, 0.06);
+    }
+    .title {
+      font-weight: 800;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: clamp(0.82rem, 1vw, 0.95rem);
+      font-weight: 700;
+    }
+    .pill {
+      background: #f1f7fc;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .main-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(37, 48, 71, 0.07);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .canvas-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #e2eef8;
+      background: #eef8ff;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .panel {
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f7f5;
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .vi-meaning {
+      font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    .sub-hint {
+      color: var(--muted);
+      font-size: clamp(0.84rem, 1.05vw, 0.98rem);
+      line-height: 1.35;
+    }
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 38px;
+      align-content: flex-start;
+    }
+    .slot {
+      width: 30px;
+      height: 36px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+    }
+    .slot.space { width: 12px; border: none; background: transparent; }
+    .slot.revealed { border-color: var(--accent); background: #e6f7f5; color: var(--accent-dark); }
+    .slot.ok { border-color: var(--ok); background: #dcfce7; color: #166534; }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1 1 200px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(46, 168, 154, 0.16);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #f1f5f9; color: var(--ink); border: 1.5px solid #dbe4ee; }
+    .feedback {
+      min-height: 40px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--err); }
+    .summary-card {
+      flex: 1 1 auto;
+      overflow: auto;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .summary-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #f8fbff;
+    }
+    .summary-item strong { display: block; color: var(--accent-dark); }
+    .summary-item span { font-size: 0.88rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .stage { aspect-ratio: auto; max-height: none; }
+      .main-grid { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="topbar">
+      <div class="title">🌍 Earth Rescue: 12 Missions</div>
+      <div class="stats">
+        <div class="pill" id="statMission">Nhiệm vụ: 1/12</div>
+        <div class="pill" id="statScore">Điểm: 0</div>
+        <div class="pill" id="statCombo">Combo: 0</div>
+      </div>
+    </div>
+
+    <div class="main-grid" id="gameGrid">
+      <div class="card">
+        <div class="canvas-wrap">
+          <canvas id="sceneCanvas" width="900" height="520"></canvas>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div>
+          <div class="mission-head">
+            <div class="badge" id="posBadge">Noun (plural)</div>
+            <div class="badge" id="statusBadge">Đang giải cứu</div>
+          </div>
+          <div class="vi-meaning" id="viMeaning">Những đợt nắng nóng</div>
+          <div class="sub-hint" id="exampleHint">Gõ từ tiếng Anh tương ứng rồi nhấn Enter.</div>
+        </div>
+
+        <div class="slots" id="slots"></div>
+
+        <div>
+          <div class="input-row">
+            <input type="text" id="answerInput" placeholder="Nhập từ tiếng Anh..." autocomplete="off" spellcheck="false" />
+            <button class="btn-primary" id="checkBtn">Kiểm tra</button>
+          </div>
+          <div class="actions" style="margin-top:8px;">
+            <button class="btn-soft" id="hintBtn">💡 Gợi ý</button>
+            <button class="btn-soft" id="speakBtn">🔊 Nghe</button>
+            <button class="btn-soft" id="skipBtn">⏭️ Bỏ qua</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </div>
+
+    <div class="card summary-card" id="summaryCard" style="display:none;">
+      <h2 style="margin:0 0 6px;">🎉 Hoàn thành 12 nhiệm vụ giải cứu!</h2>
+      <p id="finalSummaryText" style="margin:0;color:var(--muted);font-weight:600;"></p>
+      <div class="summary-grid" id="summaryGrid"></div>
+      <div style="margin-top:16px;">
+        <button class="btn-primary" id="restartBtn">Chơi lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MISSIONS = [
+      { word: "heatwaves", vi: "Những đợt nắng nóng", pos: "Noun (plural)", scene: "heat", ex: "Extreme heatwaves are becoming more common." },
+      { word: "sea levels", vi: "Mực nước biển", pos: "Noun phrase", scene: "sea", ex: "Rising sea levels threaten coastal cities." },
+      { word: "melting ice caps", vi: "Băng ở các chỏm cực đang tan", pos: "Noun phrase", scene: "ice", ex: "Melting ice caps reduce habitats for polar bears." },
+      { word: "public transport", vi: "Giao thông công cộng", pos: "Noun phrase", scene: "bus", ex: "Using public transport cuts city emissions." },
+      { word: "renewable energy", vi: "Năng lượng tái tạo", pos: "Noun phrase", scene: "wind", ex: "Solar and wind are forms of renewable energy." },
+      { word: "fossil fuels", vi: "Nhiên liệu hóa thạch", pos: "Noun phrase", scene: "coal", ex: "Burning fossil fuels releases carbon dioxide." },
+      { word: "atmosphere", vi: "Khí quyển", pos: "Noun", scene: "shield", ex: "Greenhouse gases build up in the atmosphere." },
+      { word: "temperature", vi: "Nhiệt độ", pos: "Noun", scene: "therm", ex: "Global temperature has risen steadily." },
+      { word: "environment", vi: "Môi trường", pos: "Noun", scene: "hill", ex: "Everyone can protect the environment." },
+      { word: "pollution", vi: "Sự ô nhiễm", pos: "Noun", scene: "river", ex: "Water pollution harms fish and wildlife." },
+      { word: "deforestation", vi: "Nạn phá rừng", pos: "Noun", scene: "forest", ex: "Deforestation destroys forest ecosystems." },
+      { word: "greenhouse effect", vi: "Hiệu ứng nhà kính", pos: "Noun phrase", scene: "globe", ex: "The greenhouse effect traps heat near Earth." }
+    ];
+
+    const canvas = document.getElementById("sceneCanvas");
+    const ctx = canvas.getContext("2d");
+    const answerInput = document.getElementById("answerInput");
+    const slotsEl = document.getElementById("slots");
+    const feedbackEl = document.getElementById("feedback");
+
+    let index = 0, score = 0, combo = 0, solved = false;
+    let revealedIndices = new Set();
+    let results = [];
+    let tick = 0;
+
+    const normalize = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+    function playTone(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audio = new AudioCtx();
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.type = type === "ok" ? "triangle" : "sawtooth";
+        osc.frequency.value = type === "ok" ? 660 : 210;
+        gain.gain.setValueAtTime(0.12, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.25);
+        osc.start();
+        osc.stop(audio.currentTime + 0.26);
+      } catch (_) {}
+    }
+
+    function renderSlots(markOk = false) {
+      const word = MISSIONS[index].word;
+      slotsEl.innerHTML = "";
+      [...word].forEach((ch, i) => {
+        const div = document.createElement("div");
+        if (ch === " ") {
+          div.className = "slot space";
+        } else {
+          div.className = "slot";
+          if (markOk) { div.classList.add("ok"); div.textContent = ch; }
+          else if (revealedIndices.has(i)) { div.classList.add("revealed"); div.textContent = ch; }
+        }
+        slotsEl.appendChild(div);
+      });
+    }
+
+    function loadMission() {
+      const m = MISSIONS[index];
+      solved = false;
+      revealedIndices = new Set();
+      answerInput.value = "";
+      answerInput.disabled = false;
+      answerInput.focus();
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+      document.getElementById("statMission").textContent = `Nhiệm vụ: ${index + 1}/${MISSIONS.length}`;
+      document.getElementById("posBadge").textContent = m.pos;
+      document.getElementById("statusBadge").textContent = "Đang giải cứu";
+      document.getElementById("viMeaning").textContent = m.vi;
+      document.getElementById("exampleHint").textContent = `Gợi ý câu: "${m.ex.replace(new RegExp(m.word, "i"), "_____")}"`;
+      renderSlots(false);
+    }
+
+    function completeMission(isCorrect, skipped = false) {
+      const m = MISSIONS[index];
+      solved = true;
+      answerInput.disabled = true;
+      if (isCorrect) {
+        combo += 1;
+        const gained = 100 + Math.min(combo - 1, 5) * 20;
+        score += gained;
+        feedbackEl.textContent = `✨ Tuyệt vời! +${gained} điểm — ${m.ex}`;
+        feedbackEl.className = "feedback ok";
+        document.getElementById("statusBadge").textContent = "Đã giải cứu ✅";
+        playTone("ok");
+        renderSlots(true);
+      } else {
+        combo = 0;
+        feedbackEl.textContent = `${skipped ? "⏭️ Đã bỏ qua." : "💡 Đáp án đúng:"} ${m.word} — ${m.ex}`;
+        feedbackEl.className = "feedback err";
+        document.getElementById("statusBadge").textContent = "Qua lượt";
+        renderSlots(true);
+      }
+      document.getElementById("statScore").textContent = `Điểm: ${score}`;
+      document.getElementById("statCombo").textContent = `Combo: ${combo}`;
+      results.push({ ...m, isCorrect });
+
+      setTimeout(() => {
+        index += 1;
+        if (index < MISSIONS.length) loadMission();
+        else showSummary();
+      }, 1650);
+    }
+
+    function checkAnswer() {
+      if (solved) return;
+      const guess = normalize(answerInput.value);
+      if (!guess) return;
+      if (guess === MISSIONS[index].word) completeMission(true, false);
+      else {
+        combo = 0;
+        document.getElementById("statCombo").textContent = "Combo: 0";
+        feedbackEl.textContent = "Chưa đúng rồi, thử lại hoặc bấm 💡 Gợi ý nhé!";
+        feedbackEl.className = "feedback err";
+        playTone("err");
+      }
+    }
+
+    function giveHint() {
+      if (solved) return;
+      const word = MISSIONS[index].word;
+      const hidden = [...word].map((ch, i) => (ch !== " " && !revealedIndices.has(i) ? i : -1)).filter((i) => i !== -1);
+      if (hidden.length) {
+        revealedIndices.add(hidden[Math.floor(Math.random() * hidden.length)]);
+        score = Math.max(0, score - 15);
+        document.getElementById("statScore").textContent = `Điểm: ${score}`;
+        renderSlots(false);
+      }
+    }
+
+    function speakWord() {
+      if (!("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(MISSIONS[index].word);
+      utter.lang = "en-US";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showSummary() {
+      document.getElementById("gameGrid").style.display = "none";
+      const summaryCard = document.getElementById("summaryCard");
+      summaryCard.style.display = "block";
+      const correctCount = results.filter((r) => r.isCorrect).length;
+      document.getElementById("finalSummaryText").textContent = `Bạn trả lời đúng ${correctCount}/${MISSIONS.length} từ • Tổng điểm: ${score}`;
+      document.getElementById("summaryGrid").innerHTML = results
+        .map((r) => `<div class="summary-item"><strong>${r.isCorrect ? "✅" : "⚠️"} ${r.word}</strong><span>${r.vi}</span></div>`)
+        .join("");
+    }
+
+    function drawScene() {
+      tick += 0.04;
+      const m = MISSIONS[index] || MISSIONS[0];
+      const w = canvas.width, h = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      if (solved) { grad.addColorStop(0, "#bae6fd"); grad.addColorStop(1, "#dcfce7"); }
+      else { grad.addColorStop(0, "#fde68a"); grad.addColorStop(1, "#fecdd3"); }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.beginPath();
+      ctx.arc(140, 110 + Math.sin(tick) * 6, 48, 0, Math.PI * 2);
+      ctx.fillStyle = solved ? "#fef08a" : "#fb7185";
+      ctx.fill();
+
+      ctx.fillStyle = solved ? "#4ade80" : "#94a3b8";
+      ctx.beginPath();
+      ctx.moveTo(0, h - 120);
+      for (let x = 0; x <= w; x += 40) ctx.lineTo(x, h - 120 + Math.sin(tick * 1.4 + x * 0.025) * 12);
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+      const cx = w / 2, cy = h - 205 + Math.sin(tick * 2) * (solved ? 10 : 3);
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(cx, cy, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath(); ctx.arc(cx - 18, cy - 8, 6, 0, Math.PI * 2); ctx.arc(cx + 18, cy - 8, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 24px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(solved ? `Bối cảnh "${m.scene}" đã được phục hồi!` : `Đang xử lý bối cảnh: ${m.scene}`, w / 2, 54);
+      requestAnimationFrame(drawScene);
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+    document.getElementById("hintBtn").addEventListener("click", giveHint);
+    document.getElementById("speakBtn").addEventListener("click", speakWord);
+    document.getElementById("skipBtn").addEventListener("click", () => !solved && completeMission(false, true));
+    document.getElementById("restartBtn").addEventListener("click", ()
